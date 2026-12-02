@@ -1,0 +1,225 @@
+ion-menu ion-content {
+  --background: var(--ion-item-background, var(--ion-background-color, #fff));
+}
+
+ion-menu {
+  // The custom properties size the panel inside the menu, on every screen size.
+  --width: 280px;
+  --min-width: 280px;
+  width: 280px;
+  min-width: 280px;
+  // min-width has to animate too, or it would force the full width at once when expanding.
+  transition:
+    width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    min-width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  &.collapsed {
+    --width: 70px;
+    --min-width: 70px;
+    width: 70px !important;
+    min-width: 70px !important;
+
+    ion-content {
+      --padding-start: 0 !important;
+      --padding-end: 0 !important;
+    }
+
+    .menu-header-row {
+      justify-content: center;
+      padding: 0;
+    }
+
+    ion-label, ion-note {
+      display: none !important;
+    }
+
+    ion-item {
+      // Centers the 24px icon in the 70px menu.
+      --padding-start: 23px !important;
+      --padding-end: 0 !important;
+      --inner-padding-end: 0 !important;
+      --inner-padding-start: 0 !important;
+      margin: 4px 0 !important;
+
+      ion-icon {
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 24px;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+      }
+    }
+  }
+}
+
+.menu-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 10px;
+  padding-right: 5px;
+  min-height: 40px;
+}
+
+.collapse-button {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ion-text-color, #000);
+  font-size: 24px;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(var(--ion-color-primary-rgb), 0.14);
+  }
+}
+
+.menu-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.menu-footer {
+  margin-top: auto;
+  margin-bottom: 20px;
+}
+
+ion-menu.md ion-content {
+  --padding-start: 8px;
+  --padding-end: 8px;
+  --padding-top: 20px;
+  --padding-bottom: 20px;
+}
+
+ion-menu.md ion-list {
+  padding: 10px 0;
+}
+
+ion-menu.md ion-note {
+  margin-bottom: 20px;
+  padding-left: 10px;
+}
+
+ion-menu.md ion-list#inbox-list {
+  border-bottom: 1px solid var(--ion-background-color-step-150, #d7d8da);
+}
+
+ion-menu.md ion-list#inbox-list ion-list-header {
+  font-size: 22px;
+  font-weight: 600;
+  min-height: 20px;
+  padding-left: 0;
+}
+
+ion-menu.md ion-item {
+  --padding-start: 10px;
+  --padding-end: 10px;
+  border-radius: 4px;
+}
+
+ion-menu.md ion-item.selected {
+  --background: rgba(var(--ion-color-primary-rgb), 0.14);
+}
+
+ion-menu.md ion-item.selected ion-icon {
+  color: var(--ion-color-primary);
+}
+
+ion-menu.md ion-item ion-icon {
+  color: #616e7e;
+}
+
+ion-menu.md ion-item ion-label {
+  font-weight: 500;
+}
+
+ion-menu.ios ion-content {
+  --padding-bottom: 20px;
+}
+
+ion-menu.ios ion-list {
+  padding: 20px 0 0 0;
+}
+
+ion-menu.ios ion-note {
+  line-height: 24px;
+  margin-bottom: 20px;
+}
+
+ion-menu.ios ion-item {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --min-height: 50px;
+}
+
+ion-menu.ios ion-item.selected ion-icon {
+  color: var(--ion-color-primary);
+}
+
+ion-menu.ios ion-item ion-icon {
+  font-size: 24px;
+  color: #73849a;
+}
+
+ion-menu.ios ion-list#labels-list ion-list-header {
+  margin-bottom: 8px;
+}
+
+ion-menu.ios ion-list-header,
+ion-menu.ios ion-note {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+ion-menu.ios ion-note {
+  margin-bottom: 8px;
+}
+
+ion-note {
+  display: inline-block;
+  font-size: 14px;
+  color: var(--ion-color-medium-shade);
+}
+
+ion-item.selected {
+  --color: var(--ion-color-primary);
+}
+
+// Compact footer: one tight list, with the options opening to the side.
+ion-menu .menu-footer ion-list {
+  padding: 0;
+}
+
+ion-menu .menu-footer ion-item {
+  --min-height: 36px;
+  font-size: 14px;
+}
+
+// Ionic's default margins would otherwise hold each row at 45px.
+ion-menu .menu-footer ion-label,
+ion-menu .menu-footer ion-icon {
+  margin-block: 6px;
+}
+
+.menu-footer {
+  margin-bottom: 8px;
+}
+
+.menu-flyout {
+  --width: 210px;
+  // Clears the menu's edge, which is past the padding around the item that opens it.
+  --offset-x: 12px;
+}
