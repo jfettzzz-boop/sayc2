@@ -1,3 +1,10 @@
+// Fills the page, so the connection button reaches the bottom corner without covering the card.
+.login-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
 .login-brand {
   margin-top: 32px;
   text-align: center;
@@ -20,14 +27,27 @@
 }
 
 .login-card {
+  width: 100%;
   max-width: 420px;
-  margin: 24px auto 48px;
+  margin: 24px auto;
 }
 
 .login-preferences {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
+
+  ion-button {
+    --padding-start: 6px;
+    --padding-end: 6px;
+    margin: 0;
+    font-size: 1rem;
+  }
+}
+
+#login-connection {
+  align-self: flex-end;
+  margin: auto 0 0;
 }
 
 ion-input {
@@ -37,13 +57,6 @@ ion-input {
 .login-register {
   margin: 16px 0 0;
   text-align: center;
-}
-
-.connection-status {
-  margin: 12px 0 0;
-  font-size: 0.8125rem;
-  text-align: center;
-  overflow-wrap: anywhere;
 }
 
 .login-error {

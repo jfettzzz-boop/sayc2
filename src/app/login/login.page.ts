@@ -10,7 +10,6 @@ import { finalize } from 'rxjs/operators';
 
 import { AuthService } from '../auth/auth.service';
 import { ConnectionSettingsComponent } from '../connection/connection-settings.component';
-import { ConnectionService } from '../connection/connection.service';
 import { PreferenceOptionsComponent } from '../preferences/preference-options.component';
 
 /** Maps a failed login to its key in the i18n files. */
@@ -42,7 +41,6 @@ function loginErrorKey(err: HttpErrorResponse): string {
 export class LoginPage {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
-  protected readonly connection = inject(ConnectionService);
   protected readonly isConnectionOpen = signal(false);
 
   protected readonly form = new FormGroup({

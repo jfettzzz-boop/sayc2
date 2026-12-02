@@ -2,8 +2,13 @@ ion-list {
   padding: 4px 0;
 }
 
-.option {
+.option,
+.dark-option {
   --min-height: 40px;
+}
+
+.dark-option {
+  margin-bottom: 4px;
 }
 
 // Each theme's page background and main color, split diagonally.

@@ -6,14 +6,23 @@
       </ion-item>
     }
   } @else {
+    <!-- Stopping the click keeps the popover open, so a color can be chosen after switching. -->
+    <ion-item class="dark-option" lines="full" (click)="$event.stopPropagation()">
+      <ion-toggle
+        class="dark-toggle"
+        [checked]="preferences.isDark()"
+        (ionChange)="preferences.setDark($event.detail.checked)">
+        {{ 'dark_theme' | translate }}
+      </ion-toggle>
+    </ion-item>
     @for (theme of themes; track theme.id) {
       <ion-item class="option" button [detail]="false" (click)="preferences.setTheme(theme.id)">
         <span
           class="swatch"
           slot="start"
           aria-hidden="true"
-          [style.--swatch-background]="theme.background"
-          [style.--swatch-primary]="theme.primary">
+          [style.--swatch-background]="(preferences.isDark() ? theme.dark : theme.light).background"
+          [style.--swatch-primary]="(preferences.isDark() ? theme.dark : theme.light).primary">
         </span>
         <ion-label>{{ theme.labelKey | translate }}</ion-label>
       </ion-item>

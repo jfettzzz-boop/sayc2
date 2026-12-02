@@ -1,101 +1,90 @@
 <ion-content class="ion-padding">
-  <header class="login-brand">
-    <h1><a routerLink="/welcome">SAYC</a></h1>
-    <p>{{ 'welcome_subtitle' | translate }}</p>
-  </header>
+  <div class="login-layout">
+    <header class="login-brand">
+      <h1><a routerLink="/welcome">SAYC</a></h1>
+      <p>{{ 'welcome_subtitle' | translate }}</p>
+    </header>
 
-  <ion-card class="login-card">
-    <ion-card-header>
-      <div class="login-preferences">
-        <ion-button id="login-language" fill="clear" size="small">
-          <ion-icon slot="start" name="language-outline"></ion-icon>
-          {{ 'lang' | translate }}
-        </ion-button>
-        <ion-popover trigger="login-language" [dismissOnSelect]="true">
-          <ng-template>
-            <app-preference-options kind="language"></app-preference-options>
-          </ng-template>
-        </ion-popover>
+    <ion-card class="login-card">
+      <ion-card-header>
+        <div class="login-preferences">
+          <ion-button id="login-language" fill="clear" size="small" [title]="'lang' | translate" [attr.aria-label]="'lang' | translate">
+            <ion-icon slot="icon-only" name="language-outline"></ion-icon>
+          </ion-button>
+          <ion-popover trigger="login-language" [dismissOnSelect]="true">
+            <ng-template>
+              <app-preference-options kind="language"></app-preference-options>
+            </ng-template>
+          </ion-popover>
 
-        <ion-button id="login-theme" fill="clear" size="small">
-          <ion-icon slot="start" name="color-palette-outline"></ion-icon>
-          {{ 'theme' | translate }}
-        </ion-button>
-        <ion-popover trigger="login-theme" [dismissOnSelect]="true">
-          <ng-template>
-            <app-preference-options kind="theme"></app-preference-options>
-          </ng-template>
-        </ion-popover>
+          <ion-button id="login-theme" fill="clear" size="small" [title]="'theme' | translate" [attr.aria-label]="'theme' | translate">
+            <ion-icon slot="icon-only" name="color-palette-outline"></ion-icon>
+          </ion-button>
+          <ion-popover trigger="login-theme" [dismissOnSelect]="true">
+            <ng-template>
+              <app-preference-options kind="theme"></app-preference-options>
+            </ng-template>
+          </ion-popover>
+        </div>
 
-        <ion-button id="login-connection" fill="clear" size="small" (click)="isConnectionOpen.set(true)">
-          <ion-icon slot="start" name="server-outline"></ion-icon>
-          {{ 'connection.title' | translate }}
-        </ion-button>
-      </div>
+        <ion-card-title>{{ 'login' | translate }}</ion-card-title>
+        <ion-card-subtitle>{{ 'login_subtitle' | translate }}</ion-card-subtitle>
+      </ion-card-header>
 
-      <ion-card-title>{{ 'login' | translate }}</ion-card-title>
-      <ion-card-subtitle>{{ 'login_subtitle' | translate }}</ion-card-subtitle>
-    </ion-card-header>
+      <ion-card-content>
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <ion-input
+            formControlName="email"
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            fill="outline"
+            labelPlacement="floating"
+            [label]="'email' | translate"
+            [errorText]="emailErrorKey | translate">
+          </ion-input>
 
-    <ion-card-content>
-      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
-        <ion-input
-          formControlName="email"
-          type="email"
-          inputmode="email"
-          autocomplete="email"
-          fill="outline"
-          labelPlacement="floating"
-          [label]="'email' | translate"
-          [errorText]="emailErrorKey | translate">
-        </ion-input>
+          <ion-input
+            formControlName="password"
+            type="password"
+            autocomplete="current-password"
+            fill="outline"
+            labelPlacement="floating"
+            [label]="'password' | translate"
+            [errorText]="'no_password' | translate">
+            <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+          </ion-input>
 
-        <ion-input
-          formControlName="password"
-          type="password"
-          autocomplete="current-password"
-          fill="outline"
-          labelPlacement="floating"
-          [label]="'password' | translate"
-          [errorText]="'no_password' | translate">
-          <ion-input-password-toggle slot="end"></ion-input-password-toggle>
-        </ion-input>
-
-        @if (errorKey(); as key) {
-          <ion-text color="danger" role="alert">
-            <p class="login-error">{{ key | translate }}</p>
-          </ion-text>
-        }
-
-        <ion-button type="submit" expand="block" [disabled]="isLoading()">
-          @if (isLoading()) {
-            <ion-spinner name="crescent"></ion-spinner>
-          } @else {
-            {{ 'login' | translate }}
+          @if (errorKey(); as key) {
+            <ion-text color="danger" role="alert">
+              <p class="login-error">{{ key | translate }}</p>
+            </ion-text>
           }
-        </ion-button>
 
-        <!-- ion-button is not a native submit button, so Enter needs this one to submit the form. -->
-        <input type="submit" hidden />
-      </form>
+          <ion-button type="submit" expand="block" [disabled]="isLoading()">
+            @if (isLoading()) {
+              <ion-spinner name="crescent"></ion-spinner>
+            } @else {
+              {{ 'login' | translate }}
+            }
+          </ion-button>
 
-      <p class="login-register">
-        {{ 'org_register.no_account' | translate }}
-        <a routerLink="/register">{{ 'landing.register_company' | translate }}</a>
-      </p>
+          <!-- ion-button is not a native submit button, so Enter needs this one to submit the form. -->
+          <input type="submit" hidden />
+        </form>
 
-      <p class="connection-status">
-        {{ 'connection.title' | translate }}:
-        @if (connection.isLocal()) {
-          {{ 'connection.mode_local' | translate }}
-        } @else if (connection.serverUrl()) {
-          {{ connection.serverUrl() }}
-        } @else {
-          {{ 'connection.mode_server' | translate }}
-        }
-      </p>
-    </ion-card-content>
-  </ion-card>
+        <p class="login-register">
+          {{ 'org_register.no_account' | translate }}
+          <a routerLink="/register">{{ 'landing.register_company' | translate }}</a>
+        </p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-button id="login-connection" fill="clear" size="small" (click)="isConnectionOpen.set(true)">
+      <ion-icon slot="start" name="server-outline"></ion-icon>
+      {{ 'connection.title' | translate }}
+    </ion-button>
+  </div>
 
   <ion-modal class="connection-modal" [isOpen]="isConnectionOpen()" (didDismiss)="isConnectionOpen.set(false)">
     <ng-template>

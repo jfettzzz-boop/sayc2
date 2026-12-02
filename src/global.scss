@@ -9,6 +9,8 @@
  * https://ionicframework.com/docs/layout/global-stylesheets
  */
 
+@use "sass:color";
+
 /* Core CSS required for Ionic components to work properly */
 @import "@ionic/angular/css/core.css";
 
@@ -41,7 +43,7 @@
    ========================== */
 
 /* Naranja */
-body.theme-sunset {
+html:not(.ion-palette-dark) body.theme-sunset {
   --ion-color-primary: #c2410c;
   --ion-color-primary-rgb: 194, 65, 12;
   --ion-color-primary-contrast: #ffffff;
@@ -78,7 +80,7 @@ body.theme-sunset {
 }
 
 /* Verde */
-body.theme-emerald {
+html:not(.ion-palette-dark) body.theme-emerald {
   --ion-color-primary: #047857;
   --ion-color-primary-rgb: 4, 120, 87;
   --ion-color-primary-contrast: #ffffff;
@@ -113,7 +115,7 @@ body.theme-emerald {
 }
 
 /* Morado */
-body.theme-purple {
+html:not(.ion-palette-dark) body.theme-purple {
   --ion-color-primary: #7e22ce;
   --ion-color-primary-rgb: 126, 34, 206;
   --ion-color-primary-contrast: #ffffff;
@@ -147,4 +149,46 @@ body.theme-purple {
   --ion-color-step-850: #3f3c45;
   --ion-color-step-900: #34313a;
   --ion-color-step-950: #29262f;
+}
+
+/* Dark versions: a lighter primary, over a very dark tint of the same color.
+   They add to Ionic's dark palette, which sets the remaining colors. */
+@function rgb-channels($color) {
+  @return color.channel($color, "red", $space: rgb), color.channel($color, "green", $space: rgb), color.channel($color, "blue", $space: rgb);
+}
+
+@mixin dark-theme($primary, $background, $surface, $text) {
+  --ion-color-primary: #{$primary};
+  --ion-color-primary-rgb: #{rgb-channels($primary)};
+  --ion-color-primary-contrast: #000000;
+  --ion-color-primary-contrast-rgb: 0, 0, 0;
+  --ion-color-primary-shade: #{color.mix(#000000, $primary, 12%)};
+  --ion-color-primary-tint: #{color.mix(#ffffff, $primary, 10%)};
+
+  --ion-background-color: #{$background};
+  --ion-background-color-rgb: #{rgb-channels($background)};
+  --ion-item-background: #{$surface};
+  --ion-card-background: #{$surface};
+  --ion-toolbar-background: #{$surface};
+  --ion-tab-bar-background: #{$surface};
+  --ion-text-color: #{$text};
+  --ion-text-color-rgb: #{rgb-channels($text)};
+
+  // Steps go from the background to the text, as in the light versions.
+  @for $i from 1 through 19 {
+    --ion-color-step-#{$i * 50}: #{color.mix($text, $background, $i * 5%)};
+    --ion-background-color-step-#{$i * 50}: #{color.mix($text, $background, $i * 5%)};
+  }
+}
+
+.ion-palette-dark body.theme-sunset {
+  @include dark-theme($primary: #fb923c, $background: #17110d, $surface: #231a14, $text: #faf5f0);
+}
+
+.ion-palette-dark body.theme-emerald {
+  @include dark-theme($primary: #34d399, $background: #0c1511, $surface: #14211b, $text: #f0faf5);
+}
+
+.ion-palette-dark body.theme-purple {
+  @include dark-theme($primary: #c084fc, $background: #140f1a, $surface: #1f1828, $text: #f7f3fb);
 }
