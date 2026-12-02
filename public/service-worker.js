@@ -3,7 +3,7 @@
 
 // Change the version to drop every cached file when a release needs a clean start.
 const CACHE_PREFIX = 'sayc-';
-const CACHE_NAME = `${CACHE_PREFIX}v1`;
+const CACHE_NAME = `${CACHE_PREFIX}v2`;
 
 // The app shell. The build gives scripts and styles hashed names, so those are cached as they load
 // (and the router preloads every page right after start-up, so one visit caches them all).
@@ -83,7 +83,18 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Scripts, styles, icons and translations: answer from the cache at once and refresh it behind the
+  // Translations: the network first too. Their names have no hash, so a cached copy from an earlier
+  // release would lack the new texts, and the app would show their keys instead.
+  if (url.pathname.includes('/assets/i18n/')) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => remember(request, response))
+        .catch(() => caches.match(request).then((cached) => cached || Response.error()))
+    );
+    return;
+  }
+
+  // Scripts, styles and icons: answer from the cache at once and refresh it behind the
   // scenes, so the next start has the latest copy.
   event.respondWith(
     caches.match(request).then((cached) => {
