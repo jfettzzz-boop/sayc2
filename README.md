@@ -4,33 +4,13 @@ Sistema de administración y cobro. Aplicación híbrida desarrollada con Ionic 
 ---
 
 ## Función principal
-Búsqueda de Productos con Open Food Facts: Módulo de búsqueda de alimentos en tiempo reale con control de errores, reintentos, debouncing (`rxjs`) y cabeceras personalizadas (`User-Agent`).
-
+- Registro y gestión de usuarios (empresas)
+- Búsqueda de productos con Open Food Facts, un módulo de búsqueda de alimentos.
+- Registro y manejo de productos en inventario.
+- Registro de ventas y actualización de inventario.
 ---
 
-## Estructura
-
-```text
-└── src
-    ├── app
-    │   ├── food-search
-    │   │   ├── food-search.page.html
-    │   │   └── food-search.page.ts
-    │   ├── home
-    │   │   ├── home.page.html
-    │   │   └── home.page.ts
-    │   ├── app.component.html
-    │   ├── app.component.ts
-    │   └── app.routes.ts
-    ├── index.html
-    └── main.ts
-    ├── .gitignore
-├── package.json
-└── README.md
-```
-
 ## Instalación
-
 ```bash
 npm install
 ```
@@ -44,12 +24,10 @@ npm start
 ---
 
 ## Backend (`server/`)
-
 API REST con Express conectada a la base de datos MySQL `sayc_db`. Se expone en `/api/v1`; en desarrollo, `proxy.conf.json` envía `/api/v1` al backend y el resto de `/api` a Open Food Facts.
 
 ### Configuración
-
-Requiere Node.js 22.9 o superior y MySQL 8.
+- Requiere Node.js 22.9 o superior y MySQL 8.
 
 > **Atención:** `database/schema.sql` ejecuta `DROP DATABASE IF EXISTS sayc_db`. Cargarlo borra todos los datos existentes en esa base.
 
@@ -69,8 +47,6 @@ npm run db:hash-passwords
 # 4. Iniciar la API (npm run dev reinicia al detectar cambios)
 npm start
 ```
-
-Usuarios de prueba: `admin@sayc.com` y `empleado@sayc.com`, con la contraseña `admin123`.
 
 ### Endpoints
 
@@ -101,10 +77,6 @@ Todas las rutas requieren `Authorization: Bearer <token>`, excepto `health` y `a
 - Un empleado solo ve sus propias ventas.
 - Los errores tienen la forma `{ "error": { "code", "message", "details" } }`.
 
-### Pruebas
-
-Las pruebas ejecutan `schema.sql`, que **borra `sayc_db`**. Por eso solo corren con `TEST_DB_PORT` definido, y se niegan a usar el puerto 3306. Usa un servidor MySQL desechable:
-
 ```bash
 cd server
 TEST_DB_PORT=33999 npm test
@@ -115,17 +87,15 @@ También se pueden definir `TEST_DB_HOST`, `TEST_DB_USER` y `TEST_DB_PASSWORD`.
 ---
 
 ## Despliegue
-
-La app se publica en **Vercel** y la API y MySQL en **Render**. Los pasos, las variables y las direcciones están en [DEPLOY.md](DEPLOY.md).
+Especificaciones en [DEPLOY.md](DEPLOY.md).
 
 ---
 
 ## App móvil (Android)
-
 La app guarda sus datos de una de dos formas, que se eligen con el botón **Conexión** en la pantalla de inicio de sesión:
 
-- **En este dispositivo**: una base de datos SQLite dentro de la app, con los mismos datos de prueba que `schema.sql`. Funciona sin internet ni servidor, y es la opción predeterminada de la app instalada.
-- **Servidor**: la API de `server/` en cualquier dirección, por ejemplo tu computadora o un hosting. La dirección se cambia sin volver a compilar.
+- En este dispositivo: una base de datos SQLite dentro de la app, con los mismos datos de prueba que `schema.sql`. Funciona sin internet ni servidor, y es la opción predeterminada de la app instalada.
+- Servidor: la API de `server/` en cualquier dirección.
 
 Son dos conjuntos de datos separados: no se sincronizan entre sí. Las reglas de `src/app/connection/local-api.service.ts` replican las de `server/src/routes`, así que un cambio en una debe hacerse también en la otra.
 
