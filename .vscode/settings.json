@@ -11,7 +11,7 @@
  "workbench.experimental.modernUI": false,
   "window.titleBarStyle": "custom",
   "workbench.colorCustomizations": {
-    "titleBar.activeBackground": "#802205",
+    "titleBar.activeBackground": "#006003",
     "titleBar.activeForeground": "#ebe9e9",
     "statusBar.background": "#256e01",
     "statusBar.foreground": "#000000"

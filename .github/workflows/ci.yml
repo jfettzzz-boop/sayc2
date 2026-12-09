@@ -28,8 +28,3 @@ jobs:
       # Automatic validation
       - name: Build project
         run: npm run build
-
-      # Automatic testing ...
-      # vitest (CI) no interactive mode (--run)
-      # - name: Run tests
-      #   run: npx vitest run
