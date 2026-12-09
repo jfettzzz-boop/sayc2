@@ -1,8 +1,60 @@
+
+import java.util.Properties
+
 apply plugin: 'com.android.application'
+
+// Load release signing credentials
+def keystorePropertiesFile = rootProject.file("keystore.properties")
+def keystoreProperties = new Properties()
+
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.withInputStream {
+        keystoreProperties.load(it)
+    }
+}
+
+// Validate credentials only when a Release build is requested
+gradle.taskGraph.whenReady { taskGraph ->
+    def releaseRequested = taskGraph.allTasks.any {
+        it.name in ['assembleRelease', 'bundleRelease']
+    }
+
+    if (releaseRequested) {
+        if (!keystorePropertiesFile.exists()) {
+            throw new GradleException(
+                "Missing android/keystore.properties. Release signing cannot proceed."
+            )
+        }
+
+        def requiredProperties = [
+            'storePassword',
+            'keyPassword',
+            'keyAlias',
+            'storeFile'
+        ]
+
+        requiredProperties.each { property ->
+            if (!keystoreProperties[property]?.trim()) {
+                throw new GradleException(
+                    "Missing '${property}' in android/keystore.properties"
+                )
+            }
+        }
+
+        def signingFile = file(keystoreProperties['storeFile'])
+
+        if (!signingFile.exists()) {
+            throw new GradleException(
+                "Keystore file not found: ${signingFile}"
+            )
+        }
+    }
+}
 
 android {
     namespace = "com.sayc.app"
     compileSdk = rootProject.ext.compileSdkVersion
+
     defaultConfig {
         applicationId "com.sayc.app"
         minSdkVersion rootProject.ext.minSdkVersion
@@ -10,14 +62,26 @@ android {
         versionCode 1
         versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
         aaptOptions {
-             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
-             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+
+    signingConfigs {
+        release {
+            if (keystorePropertiesFile.exists()) {
+                storeFile = file(keystoreProperties['storeFile'])
+                storePassword = keystoreProperties['storePassword']
+                keyAlias = keystoreProperties['keyAlias']
+                keyPassword = keystoreProperties['keyPassword']
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
@@ -25,7 +89,7 @@ android {
 }
 
 repositories {
-    flatDir{
+    flatDir {
         dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
     }
 }
