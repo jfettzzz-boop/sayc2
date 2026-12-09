@@ -1,2 +1,9 @@
 /build/*
 !/build/.npmkeep
+
+# Android signing credentials
+/android/keystore.properties
+
+# Android signing keys
+*.jks
+*.keystore

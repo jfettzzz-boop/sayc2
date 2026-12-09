@@ -12,6 +12,12 @@ $RECYCLE.BIN/
 *.log
 log.txt
 
+# Android signing credentials
+/android/keystore.properties
+
+# Android signing keys
+*.jks
+*.keystore
 
 /.sourcemaps
 /.versions
