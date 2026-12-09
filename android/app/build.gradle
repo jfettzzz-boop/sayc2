@@ -86,6 +86,14 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }
+
+    applicationVariants.all { variant ->
+    variant.outputs.all {
+        if (variant.buildType.name == "release") {
+            outputFileName = "sayc-v${variant.versionName}-release.apk"
+        }
+    }
+}
 }
 
 repositories {
